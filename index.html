@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExploraPeru</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LANDING INICIAL MUY SENCILLA -->
+  <section id="landing-view" class="landing-screen">
+    <div class="landing-card">
+      <h1>ExploraPeru</h1>
+      <p>Selecciona tu segmento objetivo para continuar:</p>
+
+      <div class="segment-grid">
+        <button type="button" class="segment-btn" data-segment="adulto-mayor">
+          <span class="segment-tag">Segmento objetivo 1</span>
+          <strong>Persona adulta mayor</strong>
+        </button>
+
+        <button type="button" class="segment-btn" data-segment="buscador-turistico">
+          <span class="segment-tag">Segmento objetivo 2</span>
+          <strong>Buscador de lugares turisticos</strong>
+        </button>
+
+        <button type="button" class="segment-btn" data-segment="padre-familia">
+          <span class="segment-tag">Segmento objetivo 3</span>
+          <strong>Padre de familia</strong>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLICACION PRINCIPAL -->
+  <div id="app-shell" class="app-shell is-hidden">
+    <!-- HEADER: INICIO, SERVICIOS, NOSOTROS -->
+    <header class="top-header">
+      <div class="header-left">
+        <span class="brand-logo" id="brand-home-btn">ExploraPeru</span>
+      </div>
+
+      <nav class="header-nav" aria-label="Navegacion principal">
+        <button type="button" class="nav-link" data-top-nav="inicio">Inicio</button>
+        <button type="button" class="nav-link" data-top-nav="servicios">Servicios</button>
+        <button type="button" class="nav-link" data-top-nav="nosotros">Nosotros</button>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <!-- SIDEBAR: DESTINOS, ACTIVIDADES, SERVICIOS + PERFIL Y TUERCA EN LA PARTE INFERIOR -->
+      <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-menu">
+          <li>
+            <button type="button" class="sidebar-item" data-sidebar-section="destinos">
+              Destinos
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-item" data-sidebar-section="actividades">
+              Actividades
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-item" data-sidebar-section="servicios">
+              Servicios
+            </button>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <div class="user-profile-box">
+            <span class="user-avatar" aria-hidden="true">&#128100;</span>
+            <span id="sidebar-username" class="user-name">Usuario ExploraPeru</span>
+          </div>
+          <button type="button" id="gear-prefs-btn" class="gear-btn" title="Ir a preferencias" aria-label="Ir a preferencias">
+            &#9881;
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content">
+        <!-- VISTA 1: SEGMENTO 1 - PERSONA ADULTA MAYOR (PREFERENCIAS / TUERCA) -->
+        <section id="view-preferencias" class="content-view is-hidden">
+          <h2>Preferencias de perfil - Persona adulta mayor</h2>
+          <p class="view-subtitle">Configuracion de perfil y accesibilidad visual.</p>
+
+          <!-- TABLA 1: PERFIL (NOMBRE Y APELLIDO) -->
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th colspan="2">Perfil</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nombre</td>
+                  <td><input type="text" id="input-nombre" class="table-input" value="Carlos" /></td>
+                </tr>
+                <tr>
+                  <td>Apellido</td>
+                  <td><input type="text" id="input-apellido" class="table-input" value="Mendoza" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- TABLA 2: PREFERENCIAS (DOS SLIDERS: CONTRASTE Y TAMANO DE FUENTE) -->
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th colspan="3">Preferencias</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Contraste</td>
+                  <td>
+                    <input type="range" id="slider-contraste" min="80" max="150" value="100" class="slider-control" />
+                  </td>
+                  <td id="valor-contraste">100%</td>
+                </tr>
+                <tr>
+                  <td>Tamano de fuente</td>
+                  <td>
+                    <input type="range" id="slider-fuente" min="14" max="24" value="16" class="slider-control" />
+                  </td>
+                  <td id="valor-fuente">16px</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VISTA 2: SEGMENTO 2 - BUSCADOR DE LUGARES TURISTICOS (ACTIVIDADES EN GRID) -->
+        <section id="view-actividades-grid" class="content-view is-hidden">
+          <div class="activities-header">
+            <div>
+              <h2>Actividades</h2>
+              <p class="view-subtitle">Buscador de lugares turisticos</p>
+            </div>
+            <button type="button" id="back-to-landing-btn" class="secondary-btn">Cambiar segmento</button>
+          </div>
+
+          <!-- BARRA DE BUSQUEDA CON BOTON DE FILTRAR -->
+          <div class="search-bar">
+            <input type="text" id="search-activity-input" class="search-input" placeholder="Buscar actividad (ej. canotaje, skydiving, sumo, natacion)..." />
+            <button type="button" id="filter-activity-btn" class="filter-btn">Filtrar</button>
+          </div>
+
+          <!-- GRID DE ACTIVIDADES: SOLO TITULO E IMAGEN DEBAJO DEL TITULO -->
+          <div id="activities-grid" class="activities-grid">
+            <article class="activity-card" data-activity="canotaje">
+              <h3 class="activity-title">Canotaje</h3>
+              <img src="https://images.unsplash.com/photo-1530866495561-561c9fa472a2?auto=format&fit=crop&w=600&q=80" alt="Canotaje en rio" class="activity-img" />
+            </article>
+
+            <article class="activity-card" data-activity="skydiving">
+              <h3 class="activity-title">Skydiving</h3>
+              <img src="https://images.unsplash.com/photo-1521673461164-de300eb44f1b?auto=format&fit=crop&w=600&q=80" alt="Skydiving en el aire" class="activity-img" />
+            </article>
+
+            <article class="activity-card" data-activity="sumo">
+              <h3 class="activity-title">Sumo</h3>
+              <img src="https://images.unsplash.com/photo-1580086319619-3ed498161c77?auto=format&fit=crop&w=600&q=80" alt="Encuentro de sumo" class="activity-img" />
+            </article>
+
+            <article class="activity-card" data-activity="natacion">
+              <h3 class="activity-title">Natacion</h3>
+              <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=600&q=80" alt="Practica de natacion" class="activity-img" />
+            </article>
+          </div>
+        </section>
+
+        <!-- VISTA 3: SEGMENTO 3 - PADRE DE FAMILIA (ACTIVIDADES -> RESTRICCIONES) -->
+        <section id="view-restricciones" class="content-view is-hidden">
+          <h2>Actividades - Restricciones</h2>
+          <p class="view-subtitle">Vista para padre de familia</p>
+
+          <div class="restrictions-card">
+            <div class="restrictions-badge">Restricciones seleccionado</div>
+            <h3>Canotaje</h3>
+            <ul class="restrictions-list">
+              <li>Edad minima requerida: 10 anos acompaniado de un adulto responsable.</li>
+              <li>Estatura minima: 1.30 metros para ajuste correcto del chaleco salvavidas.</li>
+              <li>No permitido en temporadas de caudal alto o lluvias intensas para menores.</li>
+              <li>Requiere autorizacion firmada del padre o madre de familia antes del embarque.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- VISTA SECUNDARIA PARA NAVEGACION GENERAL (INICIO / SERVICIOS / NOSOTROS / DESTINOS) -->
+        <section id="view-general" class="content-view is-hidden">
+          <h2 id="general-view-title">Inicio</h2>
+          <p id="general-view-text" class="view-subtitle">Bienvenido a ExploraPeru.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
